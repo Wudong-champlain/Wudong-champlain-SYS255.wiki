@@ -359,19 +359,9 @@ Click **Add Host**.
 
 ---
 
-<img width="151" height="241" alt="image" src="https://github.com/user-attachments/assets/ee66fe1e-d8ce-4700-a632-bf6a19cebb2f" />
-
 ### Step 4 — Create PTR Records for FW01 and AD01
 
 **AD01 — DNS Manager → Forward Lookup Zones → wu.local:**
-
-**FW01 PTR:**
-Opened properties for `fw01-yourname` → unchecked the PTR option → clicked **Apply** → rechecked **Update associated PTR record** → clicked **Apply** again.
-
-**AD01 PTR:**
-Opened properties for `ad01-yourname` → repeated the same process.
-
-After that, opened **Reverse Lookup Zones** and checked the `5.0.10.in-addr.arpa` zone to verify that both `fw01` and `ad01` appeared there.
 
 **Step-by-step to create the PTR records:**
 1. In **DNS Manager**, expanded **Forward Lookup Zones**.
@@ -398,15 +388,13 @@ After that, opened **Reverse Lookup Zones** and checked the `5.0.10.in-addr.arpa
 15. If the PTR records did not appear right away, clicked the **Refresh** button in DNS Manager while viewing the reverse lookup zone.
 16. If needed, refreshed again and checked the zone one more time.
 
-**Screenshot Placeholder:**  
-[Insert screenshot of PTR records for fw01 and ad01 in reverse zone here]
+**Screenshot:**  
+
+<img width="402" height="45" alt="image" src="https://github.com/user-attachments/assets/cfc496ac-982e-46b2-810f-49bcb3ae5f0c" />
 
 **Why I ran this:** PTR records are used for **reverse DNS lookups**, which means DNS takes an IP address and tells me the hostname that belongs to it. When I use the **Update associated PTR record** option on an existing A record, DNS Manager writes or updates the matching PTR record in the reverse lookup zone that I already created. In this lab, that means it takes the forward records for `fw01-yourname` and `ad01-yourname` and creates the reverse mappings so IP addresses like `10.0.5.2` and `10.0.5.5` point back to the correct hostnames. If the PTR records do not appear immediately, using the **Refresh** button in the reverse lookup zone forces DNS Manager to reload the view so I can confirm whether the records were created.
 
 **Result:** PTR records for both `fw01-yourname` and `ad01-yourname` are visible in the `5.0.10.in-addr.arpa` zone.
-
-> 📸 **Screenshot:** PTR records for fw01 and ad01 in reverse zone
-> `![PTR Records](https://github.com/user-attachments/assets/PLACEHOLDER)`
 
 ---
 
@@ -414,22 +402,53 @@ After that, opened **Reverse Lookup Zones** and checked the `5.0.10.in-addr.arpa
 
 ### Step 1 — Create the Two User Accounts
 
-**AD01 — Active Directory Users and Computers → wu.local → Users → Right-click → New → User:**
+**Step-by-step to create the two user accounts:**
+1. On **AD01**, opened **Server Manager**.
+2. Clicked **Tools** in the top-right corner.
+3. Clicked **Active Directory Users and Computers**.
+4. In the left pane, expanded:
+   - `wu.local`
+5. Clicked the **Users** container.
 
-| Account | Purpose |
-|---|---|
-| `first.lastname-adm` | Named admin account |
-| `first.lastname` | Named standard user account |
+<img width="579" height="584" alt="image" src="https://github.com/user-attachments/assets/8f2e42ed-4107-4ef1-bcc3-5c0f3b9736e5" />
 
-For both: set password, unchecked **User must change password at next login**.
+#### Create the admin account
+6. Right-clicked inside the right pane.
+7. Clicked **New** → **User**.
+8. In the user creation window, entered the name for:
+   - `first.lastname-adm`
+9. Clicked **Next**.
+10. Entered a password REMEMBER THIS PASSWORD, you will need it later to add your WKS to the domain.
+11. Unchecked:
+    - **User must change password at next login**
+12. Left the other password options at the default setting unless told to change them.
+13. Clicked **Next**.
+14. Clicked **Finish**.
 
-**Why I ran this:** The domain needs named user accounts rather than relying on the built-in Administrator. The `-adm` account will be elevated to Domain Admins for administrative tasks.
+<img width="324" height="262" alt="image" src="https://github.com/user-attachments/assets/e88a455a-5e7e-40ae-b785-9b753427ba17" />
 
-**Result:** Both accounts appear in the Users container in ADUC.
+#### Create the standard user account
+15. Right-clicked inside the right pane again.
+16. Clicked **New** → **User**.
+17. In the user creation window, entered the name for:
+   - `first.lastname`
+18. Clicked **Next**.
+19. Entered a password.
+20. Unchecked:
+   - **User must change password at next login**
+21. Left the other password options at the default setting unless I was told to change them.
+22. Clicked **Next**.
+23. Clicked **Finish**.
 
-> 📸 **Screenshot:** Both created user accounts in ADUC
-> `![Domain Users](https://github.com/user-attachments/assets/PLACEHOLDER)`
+24. Looked in the **Users** container and confirmed that both new accounts appeared in the list.
 
+**Screenshot:**  
+
+<img width="117" height="33" alt="image" src="https://github.com/user-attachments/assets/f147def4-4fc7-4ba0-a60a-d0a01241d7a5" />
+
+**Why I ran this:** A domain works best when it uses named user accounts instead of relying on the built-in Administrator for everything. This makes it easier to manage who is doing what and keeps administration cleaner. In this lab, I created one regular user account for normal sign-in and one separate admin account for elevated tasks. That way, the `-adm` account can be used only when administrator privileges are needed, while the standard account can be used for everyday domain logins.
+
+**Result:** Both new user accounts appear in the **Users** container in Active Directory Users and Computers.
 ---
 
 ### Step 2 — Add the Admin Account to Domain Admins
@@ -444,7 +463,8 @@ Domain Admins → Check Names → OK → Apply
 **Result:** `first.lastname-adm` is now a member of Domain Admins.
 
 > 📸 **Screenshot:** -adm account Member Of tab showing Domain Admins
-> `![Domain Admins](https://github.com/user-attachments/assets/PLACEHOLDER)`
+
+<img width="624" height="395" alt="image" src="https://github.com/user-attachments/assets/778d19a4-3f50-412f-a4ac-eda628455d0e" />
 
 ---
 
@@ -462,10 +482,7 @@ Click **OK** and close.
 
 **Why I ran this:** WKS01 must use AD01 (`10.0.5.5`) as its DNS server before attempting the domain join. If it still points at FW01, it cannot resolve `wu.local` and the domain join fails.
 
-**Result:** WKS01 DNS updated to `10.0.5.5`.
-
-> 📸 **Screenshot:** WKS01 DNS changed to 10.0.5.5
-> `![WKS01 DNS](https://github.com/user-attachments/assets/PLACEHOLDER)`
+**Result:** !!CHANGE!! WKS01 DNS to `10.0.5.5`.
 
 ---
 
@@ -483,7 +500,8 @@ nslookup wu.local
 **Result:** All three lookups return correct responses from `10.0.5.5`.
 
 > 📸 **Screenshot:** nslookup test results on WKS01
-> `![WKS01 nslookup](https://github.com/user-attachments/assets/PLACEHOLDER)`
+
+<img width="309" height="361" alt="image" src="https://github.com/user-attachments/assets/bb739ca6-710d-4149-9f4f-6b53d1a5d34e" />
 
 ---
 
@@ -491,21 +509,35 @@ nslookup wu.local
 
 ### Step 1 — Join the Domain
 
-**WKS01 — This PC → Properties → Change Settings → Change:**
+**Step-by-step to join WKS01 to the domain:**
+1. On **WKS01**, logged into Windows.
+2. Opened **File Explorer**.
+3. In the left pane, right-clicked **This PC**.
+4. Clicked **Properties**.
+5. In the System > About, go down and clicked **Domain or workgroup**.
+6. In the **System Properties** window, made sure the computer name was:
+   - `wks01-yourname`
+7. Clicked **Change**.
+8. In the **Member of** section, selected:
+   - **Domain**
+9. In the domain name box, entered:
+   - `wu.local`
+10. Clicked **OK**.
+11. When Windows prompted for credentials, entered the username and password for the named domain admin account created earlier on AD01 So your -adm user name and password.
+12. Waited for Windows to contact the domain controller and process the request.
+13. When the welcome message appeared, clicked **OK**.
+14. Clicked **OK** again on the message saying a restart was required.
+15. Clicked **Close** in the System Properties window.
+16. Chose **Restart Now** to reboot WKS01.
 
-| Field | Value |
-|---|---|
-| Computer name | `wks01-yourname` |
-| Member of Domain | `wu.local` |
+**Screenshot:**  
 
-When prompted for credentials, used the `-adm` domain admin account created on AD01. Completed the domain join and restarted WKS01.
+<img width="683" height="370" alt="image" src="https://github.com/user-attachments/assets/1a85bbff-0899-4cef-a126-8104fe94b19f" />
+[Insert screenshot of welcome to the wu.local domain message here]
 
-**Why I ran this:** Joining the domain registers WKS01 as a domain member, creates a computer account in ADUC, and allows domain users to log into the workstation.
+**Why I ran this:** Joining the domain registers WKS01 as a domain member and creates a computer account for it in Active Directory. That allows domain user accounts to log into the workstation and lets the computer use domain-based identity, authentication, and management. In simple terms, this step connects WKS01 to the `wu.local` domain so it becomes part of the Windows domain environment instead of staying as a standalone local computer.
 
-**Result:** "Welcome to the wu.local domain" dialog appears. WKS01 restarts.
-
-> 📸 **Screenshot:** WKS01 joined to wu.local confirmation
-> `![WKS01 Domain Join](https://github.com/user-attachments/assets/PLACEHOLDER)`
+**Result:** The **“Welcome to the wu.local domain”** message appears, and WKS01 restarts as a domain-joined workstation.
 
 ---
 
@@ -513,14 +545,16 @@ When prompted for credentials, used the `-adm` domain admin account created on A
 
 **WKS01 — Login screen:**
 
-Selected **Other user** if needed, then logged in with the standard named domain user credentials (`first.lastname`). Made sure the login context showed the domain, not the local workstation.
+Selected **Other user** logged in with the standard named domain user credentials (`first.lastname`). Made sure the login context showed the domain, not the local workstation.
 
 **Why I ran this:** Confirms that domain authentication is working end-to-end and that standard users can log into the workstation using their domain credentials.
 
 **Result:** Desktop loads as the named domain user. Login confirmed.
 
 > 📸 **Screenshot:** WKS01 domain user login screen
-> `![WKS01 Domain Login](https://github.com/user-attachments/assets/PLACEHOLDER)`
+
+<img width="737" height="549" alt="image" src="https://github.com/user-attachments/assets/dd5babdb-b335-432e-85c8-f20cf067e81b" />
+
 
 ---
 
@@ -533,7 +567,9 @@ Selected **Other user** if needed, then logged in with the standard named domain
 Confirmed WKS01 appears in the **Computers** container under `wu.local`.
 
 > 📸 **Screenshot:** WKS01 computer object in ADUC
-> `![WKS01 in AD](https://github.com/user-attachments/assets/PLACEHOLDER)`
+
+<img width="492" height="189" alt="image" src="https://github.com/user-attachments/assets/88160e38-68f8-46a4-a019-3dea0155bd6f" />
+D
 
 ---
 
@@ -542,7 +578,8 @@ Confirmed WKS01 appears in the **Computers** container under `wu.local`.
 **AD01 — Active Directory Users and Computers → Users:**
 
 > 📸 **Screenshot:** Both named user accounts in the Users container
-> `![Named Users](https://github.com/user-attachments/assets/PLACEHOLDER)`
+
+<img width="480" height="84" alt="image" src="https://github.com/user-attachments/assets/67e44995-d5e8-4c0d-a230-b562046775e3" />
 
 ---
 
@@ -562,7 +599,8 @@ hostname
 **Result:** All three nslookups resolve correctly. `whoami` shows `wu\first.lastname`. `hostname` shows `wks01-yourname`.
 
 > 📸 **Screenshot:** All deliverable command output on WKS01
-> `![WKS01 Deliverable Commands](https://github.com/user-attachments/assets/PLACEHOLDER)`
+
+<img width="307" height="358" alt="image" src="https://github.com/user-attachments/assets/3f62942a-0f39-4557-906e-860f67f408ea" />
 
 ---
 
