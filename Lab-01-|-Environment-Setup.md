@@ -1,4 +1,4 @@
-# SEC-350 Lab 1 — Virtual Firewall and Windows Workstation Configuration
+# SYS-255 Lab 1 — Virtual Firewall and Windows Workstation Configuration
 
 > **FW01 WAN IP:** `10.0.17.106` *(verify your assigned IP on Canvas)*
 > **FW01 LAN:** `10.0.5.2/24`
