@@ -46,7 +46,7 @@ sudo nmtui
 ```
 
 **Why I did this:**  
-`nmtui` is a text-based NetworkManager interface used on Linux to configure networking. It is much easier for a newer student than manually editing configuration files.
+`nmtui` is a text-based NetworkManager interface used on Linux to configure networking. It is much easier than manually editing configuration files.
 
 ### What `nmtui` is
 
@@ -61,7 +61,7 @@ sudo nmtui
 
 ### How to navigate inside `nmtui`
 
-This is important because new students often open it and do not know how to move around.
+This is important because people often open it and do not know how to move around.
 
 - Use the **arrow keys** to move up and down
 - Use **Tab** to move between fields and buttons
@@ -156,9 +156,6 @@ Reactivating the connection forces Linux to apply the new settings right away.
 **Result:**  
 The system now had the correct static IP address, DNS server, search domain, and hostname.
 
-**Screenshot placeholder:**  
-`nmtui` showing static network settings and hostname
-
 ---
 
 ### Step 6 — Verify the network settings in the terminal
@@ -198,9 +195,6 @@ Shows the DNS server information in use.
 
 **Result:**  
 All settings matched the lab requirements.
-
-**Screenshot placeholder:**  
-Hostname, IP, route, and DNS verification
 
 ---
 
@@ -249,9 +243,6 @@ A new user account needs a password before it can be used for login, including S
 **Result:**  
 The user `wu` now existed and had a password.
 
-**Screenshot placeholder:**  
-Creating the user and setting the password
-
 ---
 
 ### Step 3 — Add the user to the `wheel` group
@@ -290,9 +281,6 @@ This confirms that the `wheel` group membership actually applied.
 
 **Result:**  
 The output showed that `wu` belonged to the `wheel` group.
-
-**Screenshot placeholder:**  
-Group membership for `wu`
 
 ---
 
@@ -338,8 +326,8 @@ Tested both DNS name resolution and internet connectivity
 **Result:**  
 All pings worked successfully.
 
-**Screenshot placeholder:**  
-Successful pings from the `wu` account
+**Screenshot:**  
+<img width="634" height="550" alt="image" src="https://github.com/user-attachments/assets/4674d0ea-5e43-45a0-9281-ddc8d647948c" />
 
 ---
 
@@ -358,9 +346,6 @@ On `ad01`, I opened the DNS management tool.
 
 **Why I did this:**  
 DNS Manager is where I create and manage the forward and reverse lookup records for the `wu.local` domain.
-
-**Screenshot placeholder:**  
-Opening DNS Manager from Server Manager
 
 ---
 
@@ -408,9 +393,6 @@ The A record maps the hostname `dhcp01-wu` to the IP address `10.0.5.3`. This al
 **Result:**  
 The record `dhcp01-wu.wu.local` was created successfully.
 
-**Screenshot placeholder:**  
-Creating the A record for `dhcp01-wu`
-
 ---
 
 ### Step 3 — Verify the PTR record in Reverse Lookup Zones
@@ -439,9 +421,6 @@ When the **Create associated PTR record** box is checked during A record creatio
 
 **Result:**  
 The PTR record for `10.0.5.3` was present and pointed back to `dhcp01-wu.wu.local`.
-
-**Screenshot placeholder:**  
-PTR record for `10.0.5.3`
 
 ---
 
@@ -478,9 +457,6 @@ If the short-name ping did not work, I would check:
 
 **Result:**  
 The hostname `dhcp01-wu` resolved to `10.0.5.3` and responded successfully.
-
-**Screenshot placeholder:**  
-Short-name ping from `wks01`
 
 ---
 
@@ -537,9 +513,6 @@ Then I typed the password for the Linux user `wu`.
 
 **Result:**  
 I successfully logged in remotely to `dhcp01-wu` as the user `wu`.
-
-**Screenshot placeholder:**  
-Successful SSH session from `wks01`
 
 ---
 
@@ -627,9 +600,6 @@ This created a working folder for the lab and practiced making and entering a ne
 **Result:**  
 A new `sys255` directory was created under the user’s home folder.
 
-**Screenshot placeholder:**  
-Linux navigation and directory creation
-
 ---
 
 ## Part 8 — Demonstrate sudo and Package Installation
@@ -648,9 +618,6 @@ This was meant to fail. It showed that a normal user does not automatically have
 **Result:**  
 The install failed because elevated privileges were required.
 
-**Screenshot placeholder:**  
-Failed `yum install -y tree`
-
 ---
 
 ### Step 2 — Install `tree` with sudo
@@ -666,9 +633,6 @@ Since `wu` was added to the `wheel` group, the account could use `sudo` to tempo
 
 **Result:**  
 The `tree` package installed successfully.
-
-**Screenshot placeholder:**  
-Successful `sudo yum install -y tree`
 
 ---
 
@@ -709,9 +673,6 @@ pwd
 **Result:**  
 I successfully entered a root shell and then returned to the normal user session.
 
-**Screenshot placeholder:**  
-`sudo -i` and `whoami` output
-
 ---
 
 ## Part 9 — Command History and Hidden Files
@@ -736,9 +697,6 @@ The lab deliverable asked for the first 10 commands from the shell history.
 **Result:**  
 The first 10 history entries were displayed.
 
-**Screenshot placeholder:**  
-First 10 history commands
-
 ---
 
 ### Step 2 — Show hidden files in the home directory
@@ -756,9 +714,6 @@ A regular `ls` does not show hidden files. `ls -la` shows files that start with 
 
 **Result:**  
 The hidden files in the home directory became visible.
-
-**Screenshot placeholder:**  
-`ls` and `ls -la` comparison
 
 ---
 
@@ -787,9 +742,6 @@ Some students may not see `.bash_history` right away. If that happens, it may no
 **Result:**  
 I was able to view the contents of `.bash_history`.
 
-**Screenshot placeholder:**  
-Viewing `.bash_history`
-
 ---
 
 ## Part 10 — Deliverable Answers
@@ -807,8 +759,8 @@ ping google.com
 **Answer:**  
 I logged in as my named Linux user and successfully pinged the firewall at `10.0.5.2`, the domain controller at `10.0.5.5`, and `google.com`. This confirmed local connectivity, DNS resolution, and internet access.
 
-**Screenshot placeholder:**  
-Deliverable 1
+**Screenshot:**  
+<img width="634" height="550" alt="image" src="https://github.com/user-attachments/assets/f49da1ae-d66c-4a86-8938-aea423cd6ed8" />
 
 ---
 
@@ -823,8 +775,8 @@ ping dhcp01-wu
 **Answer:**  
 From `wks01`, I successfully pinged `dhcp01-wu` by short hostname. The hostname resolved to `10.0.5.3`, which confirmed the DNS A record was working correctly.
 
-**Screenshot placeholder:**  
-Deliverable 2
+**Screenshot:**  
+<img width="530" height="249" alt="image" src="https://github.com/user-attachments/assets/64c46273-cb16-443d-9b77-4ab67466e191" />
 
 ---
 
@@ -839,8 +791,8 @@ ssh wu@dhcp01-wu
 **Answer:**  
 From `wks01`, I successfully opened an SSH session to `dhcp01-wu` using the named Linux user `wu`.
 
-**Screenshot placeholder:**  
-Deliverable 3
+**Screenshot:**  
+<img width="630" height="561" alt="image" src="https://github.com/user-attachments/assets/130f41c3-fb54-4589-8866-d491c655092c" />
 
 ---
 
@@ -855,8 +807,8 @@ history | head -n 10
 **Answer:**  
 I used `history | head -n 10` to display the first 10 commands from my shell history as required.
 
-**Screenshot placeholder:**  
-Deliverable 4
+**Screenshot:**  
+<img width="280" height="456" alt="image" src="https://github.com/user-attachments/assets/da960b98-3e65-4dce-b532-14a4c0270818" />
 
 ---
 
@@ -875,9 +827,6 @@ history -c
 
 **Answer:**  
 The command `history -c` clears the current shell history.
-
-**Screenshot placeholder:**  
-Deliverable 5
 
 ---
 
